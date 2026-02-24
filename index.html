@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Você não deveria estar aqui</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin:0;
+    padding:0;
+    background:black;
+    color:red;
+    font-family:'Creepster', cursive;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+}
+
+/* Container central */
+.container{
+    width:90%;
+    max-width:900px;
+}
+
+/* Título */
+h1{
+    font-size: clamp(24px, 6vw, 48px);
+    margin-bottom:20px;
+    text-shadow:0 0 -8px red, 0 0 20px darkred;
+    animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+    0% {transform: translate(0);}
+    20% {transform: translate(-3px,3px);}
+    40% {transform: translate(3px,-3px);}
+    60% {transform: translate(-3px,-3px);}
+    80% {transform: translate(3px,3px);}
+    100% {transform: translate(0);}
+}
+
+/* Caixa do vídeo */
+.video-box{
+    width:100%;
+    border:2px solid red;
+    box-shadow:0 0 25px red;
+    padding:10px;
+}
+
+/* Vídeo responsivo */
+video{
+    width:100%;
+    height:auto;
+    max-height:70vh;
+}
+
+/* Mensagem aleatória */
+.random-message{
+    position:fixed;
+    bottom:20px;
+    width:100%;
+    font-size: clamp(14px, 4vw, 30px);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0;}
+}
+
+/* Ruído */
+.noise{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:url('https://media.giphy.com/media/oEI9uBYSzLpBK/giphy.gif');
+    opacity:0.05;
+    pointer-events:none;
+}
+
+/* Tremida */
+.shake{
+    animation: shake 0.3s;
+}
+
+@keyframes shake{
+    0% { transform: translate(0,0); }
+    25% { transform: translate(-10px,5px); }
+    50% { transform: translate(10px,-5px); }
+    75% { transform: translate(-5px,10px); }
+    100% { transform: translate(0,0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+
+<div class="container">
+    <h1>ISLAND OF LOBITOBI</h1>
+
+    <div class="video-box">
+        <video id="meuVideo" autoplay muted loop playsinline>
+            <source src="saidaqui.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<div class="random-message" id="msg"></div>
+
+<script>
+const mensagens = [
+    "VOCÊ NÃO DEVERIA ESTAR AQUI",
+    "NÓS ESTAMOS OBSERVANDO",
+    "SEU IP FOI REGISTRADO",
+    "VOCÊ OUVIU ISSO?",
+    "OLHE ATRÁS DE VOCÊ",
+    "VOCÊ NÃO ESTÁ SOZINHO",
+    "SAIA ENQUANTO PODE"
+];
+
+function trocarMensagem(){
+    const random = Math.floor(Math.random()*mensagens.length);
+    document.getElementById("msg").innerText = mensagens[random];
+}
+
+function loopMensagem(){
+    trocarMensagem();
+    const tempo = Math.random() * 800 + 200;
+    setTimeout(loopMensagem, tempo);
+}
+loopMensagem();
+
+/* Ativar som no clique */
+const video = document.getElementById("meuVideo");
+document.addEventListener("click", ()=>{
+    video.muted = false;
+});
+
+/* Tremida aleatória */
+setInterval(()=>{
+    if(Math.random()>0.7){
+        document.body.classList.add("shake");
+        setTimeout(()=>document.body.classList.remove("shake"),300);
+    }
+},4000);
+
+</script>
+
+</body>
+</html>
